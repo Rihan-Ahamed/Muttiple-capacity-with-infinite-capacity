@@ -18,12 +18,35 @@ Queuing are the most frequently encountered problems in everyday life. For examp
 
 
 ## Experiment:
-
+![image](https://github.com/user-attachments/assets/8224fba8-d758-4665-a06e-bc4cba2116aa)
+![image](https://github.com/user-attachments/assets/153d7d96-e10d-4440-955a-ebfe156f4d3e)
 
 ## Program
+```
+# Getting Inputs
+ArrivalTime = float(input("Enter the mean inter arrival time of objects from Feeder (in secs): "))
+ServiceTime = float(input("Enter the mean inter service time of Lathe Machine (in secs): "))
+RobotTime = float(input("Enter the Additional time taken for the Robot (in secs): "))
+NumberOfServers = int(input("Number of service centre : "))
 
+# Calculating Lambda and Mu
+Lambda = 1 / ArrivalTime
+Mu = 1 / (ServiceTime + RobotTime)
 
-## Output :
+print("Multiple Server with Infinite Capacity - (M/M/c):(∞/FIFO)")
+print("The mean arrival rate per second : %0.2f" % Lambda)
+print("The mean service rate per second : %0.2f" % Mu)
 
-## Result : 
+# Utilization factor
+Rho = Lambda / (NumberOfServers * Mu)
 
+# Calculating P0 (Probability system is empty)
+sum_terms = 0
+for i in range(NumberOfServers):
+    sum_terms += (Lambda / Mu) ** i / math.factorial(i)
+
+last_term = ((Lambda / Mu) ** NumberOfServers) / (math.factorial(NumberOfServers) * (1 - Rho))
+TotalSum = sum_terms + last_term
+P0 = 1 / TotalSum
+
+# System performance measures (M/M/c)
